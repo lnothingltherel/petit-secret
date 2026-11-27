@@ -1,17 +1,17 @@
-# Petit Secret pour Alicia — version modifiable
+# A Little Secret for Khloe — editable version
 
-## Ouvrir le site
-1. Décompresse `petit-secret-alicia.zip`.
-2. Ouvre le dossier.
-3. Double-clique sur `index.html` pour voir le site dans ton navigateur.
-4. Pour modifier les textes, ouvre `js/script.js` ou `index.html` avec un éditeur de texte.
-5. Pour modifier les couleurs et le style, ouvre `css/style.css`.
+## Opening the site
+1. Unzip `petit-secret-khloe.zip`.
+2. Open the folder.
+3. Double-click `index.html` to view the site in your browser.
+4. To edit the texts, open `js/script.js` or `index.html` with a text editor.
+5. To edit colors and style, open `css/style.css`.
 
-## Publier les changements sur GitHub Pages
-Si tu veux remplacer le site en ligne, téléverse les fichiers du projet dans le dépôt GitHub `petit-secret` en conservant les dossiers `css` et `js`.
+## Publishing your changes on GitHub Pages
+To replace the live site, upload the project files to the `petit-secret` GitHub repository, keeping the `css` and `js` folders.
 
-## À savoir sur le questionnaire
-Cette version prépare les réponses et permet de les copier, mais elle ne les envoie pas automatiquement à ton adresse. Pour recevoir les réponses à distance, il faut connecter un service de formulaire ou un petit serveur. Ne mets pas de mot de passe ni de clé privée dans le JavaScript public.
+## About the questionnaire
+This version prepares the answers and lets her copy them, but it does not send them to your address automatically. To receive answers remotely, you need to connect a form service or a small server. Do not put passwords or private keys in the public JavaScript.
 
 ## Important
-Les textes ont été réécrits pour un message d'amour destiné à Alicia.
+The texts were written as a love message for Khloe.
