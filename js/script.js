@@ -1,11 +1,11 @@
-// Personnalise les textes de cette liste pour modifier l'histoire du site.
+// Customize the texts in this list to change the story of the site.
 const messages = [
-  "Prends ton temps, Alicia. Cet endroit a été préparé rien que pour toi, avec tout mon cœur. 💜",
-  "Il y a des personnes qui arrivent dans une vie et qui, sans rien faire de spécial, rendent tout plus doux. Pour moi, cette personne, c'est toi. ✨",
-  "Avec toi, j'ai l'impression que le temps ralentit. Une simple conversation devient mon moment préféré de la journée. 🌙",
-  "Je crois que certaines âmes se reconnaissent, comme si elles s'étaient déjà croisées quelque part. C'est exactement ce que je ressens avec toi. 💫",
-  "Je ne sais pas écrire les mots parfaits, alors j'ai construit un petit ciel étoilé. Parce que tu brilles comme chacune de ces étoiles. ✦",
-  "Alicia, tu es mon âme sœur. Merci d'être là, et d'être toi, tout simplement. Si tu veux bien, j'ai quelques petites questions pour toi. 💌"
+  "Take your time, Khloe. This place was made just for you, with all my heart. 💜",
+  "Some people come into a life and, without doing anything special, make everything softer. For me, that person is you. ✨",
+  "With you, it feels like time slows down. A simple conversation becomes my favorite moment of the day. 🌙",
+  "I believe some souls recognize each other, as if they had already crossed paths somewhere. That's exactly what I feel with you. 💫",
+  "I don't know how to write the perfect words, so I built a little starry sky. Because you shine like every one of these stars. ✦",
+  "Khloe, you are my soulmate. Thank you for being here, and for simply being you. If you'd like, I have a few little questions for you. 💌"
 ];
 
 const messageText = document.querySelector("#message-text");
@@ -18,14 +18,14 @@ nextButton.addEventListener("click", () => {
   messageIndex += 1;
   if (messageIndex < messages.length) {
     messageText.textContent = messages[messageIndex];
-    if (messageIndex === messages.length - 1) nextButton.textContent = "Voir la suite ✦";
+    if (messageIndex === messages.length - 1) nextButton.textContent = "See what's next ✦";
   } else {
     messageSection.classList.add("hidden");
     questionnaire.classList.remove("hidden");
   }
 });
 
-// Étoiles générées localement : aucune image lourde à télécharger.
+// Stars generated locally: no heavy images to download.
 const stars = document.querySelector("#stars");
 for (let i = 0; i < 95; i++) {
   const star = document.createElement("span");
@@ -37,7 +37,7 @@ for (let i = 0; i < 95; i++) {
   stars.appendChild(star);
 }
 
-// Petite traînée de cœurs sur PC.
+// Little trail of hearts on desktop.
 document.addEventListener("pointermove", (event) => {
   if (event.pointerType === "touch" || Math.random() > 0.18) return;
   const heart = document.createElement("span");
@@ -49,56 +49,28 @@ document.addEventListener("pointermove", (event) => {
   setTimeout(() => heart.remove(), 950);
 });
 
-const FORMSPREE_URL = "https://formspree.io/f/mzeeeyrp";
-
 const form = document.querySelector("#questions-form");
 const results = document.querySelector("#results");
-const sendStatus = document.querySelector("#send-status");
 const copyButton = document.querySelector("#copy-results");
 const copyStatus = document.querySelector("#copy-status");
-const submitButton = form.querySelector('button[type="submit"]');
 let preparedAnswers = "";
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(form);
-  const answers = {
-    "Comment te sens-tu aujourd'hui ?": data.get("journee"),
-    "Qu'est-ce qui t'a fait sourire aujourd'hui ?": data.get("prefere"),
-    "Jeux ou activites a faire ensemble": data.get("jeux") || "Pas de réponse",
-    "Un petit mot": data.get("mot") || "Pas de réponse"
-  };
-
   preparedAnswers =
-    `Réponses d'Alicia au petit questionnaire 💌\n` +
-    Object.entries(answers).map(([question, reponse]) => `${question} ${reponse}`).join("\n");
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Envoi…";
-
-  try {
-    const response = await fetch(FORMSPREE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ _subject: "Les réponses d'Alicia 💌", ...answers })
-    });
-    if (!response.ok) throw new Error("Envoi refusé");
-    form.classList.add("hidden");
-    results.classList.remove("hidden");
-    sendStatus.textContent = "Merci Alicia, tes réponses me sont bien parvenues 💜";
-  } catch {
-    results.classList.remove("hidden");
-    sendStatus.textContent = "Oups, l'envoi n'a pas marché. Tu peux copier tes réponses et me les envoyer 💜";
-    copyButton.classList.remove("hidden");
-    submitButton.disabled = false;
-    submitButton.textContent = "Réessayer ✦";
-  }
+    `Khloe's answers to the little questionnaire 💌\n` +
+    `How are you feeling today? ${data.get("journee")}\n` +
+    `What made you smile today? ${data.get("prefere")}\n` +
+    `Games or activities to do together: ${data.get("jeux") || "No answer"}\n` +
+    `A little note: ${data.get("mot") || "No answer"}`;
+  results.classList.remove("hidden");
 });
 
 copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(preparedAnswers);
-    copyStatus.textContent = "Réponses copiées ! Tu peux maintenant me les envoyer 💜";
+    copyStatus.textContent = "Answers copied! You can now send them to me 💜";
   } catch {
     copyStatus.textContent = preparedAnswers;
   }
