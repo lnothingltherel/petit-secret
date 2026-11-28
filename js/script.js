@@ -49,21 +49,51 @@ document.addEventListener("pointermove", (event) => {
   setTimeout(() => heart.remove(), 950);
 });
 
+// ⚠️ Replace this with YOUR Formspree endpoint (looks like https://formspree.io/f/abcdwxyz)
+const FORMSPREE_URL = "https://formspree.io/f/YOUR_FORM_ID";
+
 const form = document.querySelector("#questions-form");
+const submitButton = document.querySelector("#submit-button");
 const results = document.querySelector("#results");
+const resultsText = document.querySelector("#results-text");
 const copyButton = document.querySelector("#copy-results");
 const copyStatus = document.querySelector("#copy-status");
 let preparedAnswers = "";
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(form);
-  preparedAnswers =
-    `Khloe's answers to the little questionnaire 💌\n` +
-    `How are you feeling today? ${data.get("journee")}\n` +
-    `What made you smile today? ${data.get("prefere")}\n` +
-    `Games or activities to do together: ${data.get("jeux") || "No answer"}\n` +
-    `A little note: ${data.get("mot") || "No answer"}`;
+  const answers = {
+    "How are you feeling today?": data.get("journee"),
+    "What made you smile today?": data.get("prefere"),
+    "Games or activities to do together": data.get("jeux") || "No answer",
+    "A little note": data.get("mot") || "No answer"
+  };
+
+  // Text version, used as a fallback if sending fails.
+  preparedAnswers = `Khloe's answers to the little questionnaire 💌\n` +
+    Object.entries(answers).map(([q, a]) => `${q} ${a}`).join("\n");
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending… ✦";
+  copyButton.classList.add("hidden");
+  copyStatus.textContent = "";
+
+  try {
+    const response = await fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(answers)
+    });
+    if (!response.ok) throw new Error("Formspree error " + response.status);
+    resultsText.textContent = "Thank you, Khloe! Your answers have been sent to me 💜";
+    form.classList.add("hidden");
+  } catch (error) {
+    resultsText.textContent = "Oops, something went wrong while sending. You can copy your answers and send them to me instead 💜";
+    copyButton.classList.remove("hidden");
+    submitButton.disabled = false;
+    submitButton.textContent = "Try again ✦";
+  }
   results.classList.remove("hidden");
 });
 
