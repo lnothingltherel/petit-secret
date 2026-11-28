@@ -40,11 +40,11 @@
         <textarea id="jeux" name="jeux" rows="3" placeholder="You can write here…"></textarea>
         <label class="written-label" for="mot">A little note for me? 💜</label>
         <textarea id="mot" name="mot" rows="3" placeholder="Whatever you want, however you want…"></textarea>
-        <button class="button" type="submit">Get my answers ready ✦</button>
+        <button id="submit-button" class="button" type="submit">Send my answers ✦</button>
       </form>
       <div id="results" class="results hidden" aria-live="polite">
-        <p>Your answers are ready, Khloe. You can copy them and send them to me 💜</p>
-        <button id="copy-results" class="button" type="button">Copy answers</button>
+        <p id="results-text"></p>
+        <button id="copy-results" class="button hidden" type="button">Copy answers</button>
         <p id="copy-status" class="small"></p>
       </div>
     </section>
